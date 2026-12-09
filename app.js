@@ -7,6 +7,7 @@ var mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/flowers2024');
 
 var indexRouter = require('./routes/index');
+var flowersRouter = require('./routes/flowers');
 var usersRouter = require('./routes/users');
 
 var app = express();
@@ -22,6 +23,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+app.use('/flowers', flowersRouter);
 app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler
