@@ -1,3 +1,4 @@
+var MongoStore = require('connect-mongo').default;
 var session = require("express-session");
 var createError = require('http-errors');
 var express = require('express');
@@ -27,7 +28,8 @@ app.use(session({
   cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: 'mongodb://127.0.0.1/flowers2024' })
 }));
 app.use('/', indexRouter);
 app.use('/flowers', flowersRouter);
