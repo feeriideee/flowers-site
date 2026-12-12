@@ -3,15 +3,15 @@
 <div class="container mt-4">
     <h1>Регистрация и вход</h1>
     <p>Введите имя пользователя и пароль. Если такого пользователя нет, он будет создан.</p>
-    <form>
-        <div class="mb-3 col-sm-5">
-            <label class="form-label">Имя</label>
-            <input class="form-control" type="text" placeholder="Введите имя" />
-        </div>
-        <div class="mb-3 col-sm-5">
-            <label class="form-label">Пароль</label>
-            <input class="form-control" type="password" placeholder="Введите пароль" />
-        </div>
-        <input class="btn btn-primary" type="submit" value="Войти" />
-    </form>
+    <form action="/logreg" method="post">
+    <div class="mb-3 col-sm-5">
+        <label class="form-label">Имя</label>
+        <input class="form-control" type="text" placeholder="Введите имя" name="username" />
+    </div>
+    <div class="mb-3 col-sm-5">
+        <label class="form-label">Пароль</label>
+        <input class="form-control" type="password" placeholder="Введите пароль" name="password" />
+    </div>
+    <input class="btn btn-primary" type="submit" value="Войти" />
+</form>
 </div>
