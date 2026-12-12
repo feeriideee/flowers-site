@@ -14,16 +14,13 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/flowers/roza">Роза</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/flowers/tyulpan">Тюльпан</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/flowers/romashka">Ромашка</a>
-                    </li>
-                </ul>
+        <% if (typeof nav == 'object' && nav) {
+        nav.forEach(function(item) { %>
+        <li class="nav-item">
+            <a class="nav-link" href="/flowers/<%= item.nick %>"><%= item.title %></a>
+        </li>
+    <% }) } %>
+</ul>
             </div>
         </div>
     </nav>
