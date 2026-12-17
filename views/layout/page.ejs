@@ -14,18 +14,26 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <% if (typeof nav == 'object' && nav) {
-        nav.forEach(function(item) { %>
-        <li class="nav-item">
-            <a class="nav-link" href="/flowers/<%= item.nick %>"><%= item.title %></a>
-        </li>
-    <% }) } %>
-</ul>
-<ul class="navbar-nav ms-auto">
-    <li class="nav-item">
-        <a class="nav-link" href="/logreg">Войти</a>
-    </li>
-</ul>
+                    <% if (typeof nav == 'object' && nav) {
+                        nav.forEach(function(item) { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/flowers/<%= item.nick %>"><%= item.title %></a>
+                        </li>
+                    <% }) } %>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <% if (typeof user != 'undefined' && user) { %>
+                        <li class="nav-item">
+                            <form action="/logout" method="post" class="d-flex">
+                                <button type="submit" class="btn btn-outline-secondary btn-sm">Выйти</button>
+                            </form>
+                        </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logreg">Войти</a>
+                        </li>
+                    <% } %>
+                </ul>
             </div>
         </div>
     </nav>
