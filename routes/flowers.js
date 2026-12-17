@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var Flower = require('../models/flower').Flower;
+var checkAuth = require("../middlewares/checkAuth.js");
 
 /* Проверка маршрута /flowers */
 router.get('/', function (req, res, next) {
@@ -8,7 +9,7 @@ router.get('/', function (req, res, next) {
 });
 
 /* Страница цветка */
-router.get('/:nick', async function (req, res, next) {
+router.get('/:nick', checkAuth, async function (req, res, next) {
   var flowers = await Flower.find({ nick: req.params.nick });
   console.log(flowers);
   if (!flowers.length) return next(new Error("Нет такого цветка в каталоге"));
