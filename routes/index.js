@@ -4,7 +4,7 @@ var User = require('../models/user').User;
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express', counter: req.session.counter });
+  res.render('index', { title: 'Мир цветов', counter: req.session.counter });
 });
 /* GET login/registration page. */
 router.get('/logreg', function(req, res, next) {
